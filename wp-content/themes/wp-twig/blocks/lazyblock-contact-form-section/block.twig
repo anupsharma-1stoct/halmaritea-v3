@@ -1,0 +1,20 @@
+<div class="form">
+	<div class="container">
+		<h3 data-aos="fade-right" data-aos-duration="500" data-aos-delay="100">{{attributes['form-title']}}</h3>
+
+		<div class="row">
+			<div class="col-12 col-md-7">
+      <div class="form-box" data-aos="fade-right" data-aos-duration="500" data-aos-delay="200">
+				{{attributes['form']}}
+        </div>
+			</div>
+			<div class="col-8 mx-auto col-md-5">
+				<div class="image-box" data-aos="fade-left" data-aos-duration="700" data-aos-delay="300">
+          {{ wp_twig_image({
+              id: attributes.image.id,
+          }) | raw }}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

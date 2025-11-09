@@ -1,0 +1,37 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	<nav aria-label="breadcrumb">
+		<div class="breadcrumb-wrapper">
+			<div class="container">
+				<ul class="breadcrumb woocommerce-breadcrumb">
+					{% for breadcrumb in breadcrumbs %}
+						<li class="breadcrumb-item">
+							<a href="{{ breadcrumb.url }}">{{ breadcrumb.title }}</a>
+						</li>
+						<li class="breadcrumb-item">testimonials</li>
+					{% endfor %}
+				</ul>
+			</div>
+		</div>
+	</nav>
+	<div class="testimonial">
+		<div class="container">
+			<h2 class="title" data-aos="fade-up" data-aos-duration="500" data-aos-delay="100">Client Testimonials</h2>
+			<div class="row justify-content-center">
+				{% for post in posts %}
+					<div class="col-12 col-md-6 col-xl-4 mb-4 mb">
+						<div class="wrapper" data-aos="zoom-in" data-aos-duration="500" data-aos-easing="linear" data-aos-offset="100" data-aos-delay="{{ loop.index0 * 50 }}">
+							{% include ['components/tease-'~post.post_type~'.twig', 'components/tease.twig'] %}
+							<div class="dp">
+								<img src="{{ theme_link }}/static/images/dbl-comma.png" width="30" height="20" alt="image1"/>
+							</div>
+						</div>
+					</div>
+				{% endfor %}
+
+				{% include 'components/pagination.twig' with { pagination: posts.pagination({show_all: false, mid_size: 3, end_size: 2}) } %}
+			</div>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+<div class="container">
+	<div class="row text-center">
+		{% for inner in attributes['benefit-item'] %}
+			<div class="col-12 col-sm-6 col-md-4 col-lg-3 benefit-Items" data-aos="zoom-in" data-aos-duration="500" data-aos-easing="linear" data-aos-offset="100" data-aos-delay="{{ loop.index0 * 100 }}">
+				<div class="image_box">
+          {{ wp_twig_image({
+              id: inner['benefit-image'].id,
+          }) | raw }}
+				</div>
+
+				<h5>{{ inner['benefit-text'] }}</h5>
+				<a href={{inner['benefit-link']}}>
+					<span>Read More</span>
+				</a>
+			</div>
+		{% endfor %}
+	</div>
+</div>

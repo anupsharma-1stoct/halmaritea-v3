@@ -1,0 +1,18 @@
+<div class="container text-center">
+	<div class="row">
+		<div class="col-12">
+			<h2>{{attributes['title']}}</h2>
+			<div class="d-none d-md-block">
+        {{ wp_twig_image({
+          id: attributes['global-image'].id,
+        }) | raw }}
+			</div>
+
+			<div class="d-md-none">
+        {{ wp_twig_image({
+          id: attributes['mobile-global-image'].id,
+        }) | raw }}
+			</div>
+		</div>
+	</div>
+</div>

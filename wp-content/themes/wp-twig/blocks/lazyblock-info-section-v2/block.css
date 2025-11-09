@@ -1,0 +1,178 @@
+.wp-block-lazyblock-info-section-v2 {
+  padding-bottom: 150px;
+}
+
+.wp-block-lazyblock-info-section-v2 h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 400;
+  font-size: 47px;
+  color: #343A42;
+  letter-spacing: -0.2px;
+  font-family: "Marcellus", serif;
+}
+
+.wp-block-lazyblock-info-section-v2 p {
+  text-align: center;
+  margin-bottom: 90px;
+  font-weight: 500;
+  font-size: 20px;
+  color: #5A5F64;
+  font-family: "Urbanist", sans-serif;
+}
+
+.wp-block-lazyblock-info-section-v2 .inner-section p {
+  text-align: left;
+}
+
+.wp-block-lazyblock-info-section-v2 .item {
+  background-color: #F5F6F7;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  padding: 30px;
+  position: relative;
+}
+
+.wp-block-lazyblock-info-section-v2 .number-circle {
+  width: 43px;
+  height: 43px;
+  background-color: #3AAC4C;
+  border-radius: 50px;
+  box-sizing: border-box;
+  margin-right: 22px;
+  position: absolute;
+}
+
+.wp-block-lazyblock-info-section-v2 .number-circle span {
+  color: white;
+  font-weight: 600;
+  font-size: 30px;
+  font-family: "Urbanist", sans-serif;
+}
+
+.wp-block-lazyblock-info-section-v2 .info-image {
+  width: 146px;
+  height: 146px;
+  object-fit: cover;
+  margin-left: 40px;
+}
+
+.wp-block-lazyblock-info-section-v2 .item .top-sec {
+  border-bottom: 1px solid #D3D7DC;
+  padding-bottom: 25px;
+  margin-bottom: 20px;
+}
+
+.wp-block-lazyblock-info-section-v2 .item h5 {
+  margin: 0;
+  color: #343A42;
+  font-weight: 500;
+  font-size: 20px;
+  font-family: "Urbanist", sans-serif;
+  margin-left: 60px;
+}
+
+.wp-block-lazyblock-info-section-v2 .item p {
+  margin: 0;
+  color: #5A5F64;
+  font-weight: 400;
+  font-size: 18px;
+  font-family: "Urbanist", sans-serif;
+}
+
+.wp-block-lazyblock-info-section-v2 .accordion-item .accordion-icon img {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.wp-block-lazyblock-info-section-v2 .accordion-item .accordion-icon {
+  display: flex;
+  align-items: center;
+  margin-left: 15px;
+  width: 30px;
+  justify-content: end;
+}
+
+.wp-block-lazyblock-info-section-v2 .accordion-item {
+  background-color: #F5F6F7;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 0;
+}
+
+.wp-block-lazyblock-info-section-v2 .info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  line-height: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.wp-block-lazyblock-info-section-v2 .info-accordion-content {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.wp-block-lazyblock-info-section-v2 .accordion  picture {
+  max-width: 80px;
+}
+.wp-block-lazyblock-info-section-v2 .info-accordion-content p{
+  margin: 0;
+  width: 98%;
+}
+.wp-block-lazyblock-info-section-v2 .info-header.active {
+  background-color: #E7E8EA;
+  border-radius: 10px;
+}
+
+
+@media (max-width: 1200px) {
+  .wp-block-lazyblock-info-section-v2 h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .wp-block-lazyblock-info-section-v2 p {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  .wp-block-lazyblock-info-section-v2 .item {
+    padding: 15px;
+  }
+  .wp-block-lazyblock-info-section-v2 .accordion-item.item {
+    padding: 0;
+  }
+
+  .wp-block-lazyblock-info-section-v2 .number-circle {
+    width: 23px;
+    height: 23px;
+  }
+
+  .wp-block-lazyblock-info-section-v2 .number-circle span {
+    font-size: 18px;
+  }
+
+  .wp-block-lazyblock-info-section-v2 .info-image {
+    width: 100px;
+    height: 100px;
+    margin-left: 10px;
+  }
+
+  .wp-block-lazyblock-info-section-v2 .item h5,
+  .wp-block-lazyblock-info-section-v2 .item p {
+    font-size: 16px;
+  }
+
+  .wp-block-lazyblock-info-section-v2 .item h5 {
+    margin-left: 30px;
+    margin-bottom: 0;
+  }
+  .wp-block-lazyblock-info-section-v2 {
+    padding-bottom: 55px;
+  }
+}

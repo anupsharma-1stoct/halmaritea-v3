@@ -1,0 +1,34 @@
+{% extends "components/tease.twig" %}
+
+{% block content %}
+	<div class="media">
+		<div class="row">
+			<div class="col-md-5">
+				<div class="img_box">
+          <a href="{{post.link}}">
+            {{ wp_twig_image({
+              id: post.thumbnail.id,
+            }) | raw }}
+          </a>
+				</div>
+			</div>
+			<div class="col-md-7 d-flex flex-column blog-container">
+				<h2 class="title">
+					<a href="{{post.link}}">{{post.title}}</a>
+				</h2>
+
+				<div class="meta d-flex align-items-center text-muted justify-content-start mb-2 gap-2">
+					<p class="d-flex align-items-center gap-2 mb-0">
+						<img src="{{ theme_link }}/static/images/calender.png" width="16" height="18" class="d-block m-auto img-fluid" alt="calender" />
+						<span class="date">
+              {{ post.post_date_gmt|date('F j, Y') }}
+            </span>
+					</p>
+				</div>
+
+				<p class="intro">{{post.excerpt.length(20)}}</p>
+
+			</div>
+		</div>
+	</div>
+{% endblock %}

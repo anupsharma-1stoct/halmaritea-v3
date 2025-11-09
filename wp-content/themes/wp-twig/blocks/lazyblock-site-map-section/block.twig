@@ -1,0 +1,29 @@
+<div class="site-map">
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="col-12 col-sm-6 col-md-5" data-aos="fade-right" data-aos-duration="500" data-aos-delay="100">
+				<h2>{{attributes['main-title']}}</h2>
+				<ul>
+					{% for inner in attributes['mail-link'] %}
+						<li>
+							<a href={{inner['main-link-url']}}>
+								{{inner['main-link-title']}}
+							</a>
+						</li>
+					{% endfor %}
+
+				</ul>
+			</div>
+			<div class="col-12 col-sm-6 col-md-5 product" data-aos="fade-left" data-aos-duration="500" data-aos-delay="200">
+				<h2>{{attributes['product-title']}}</h2>
+				<ul>
+					{% for product in products %}
+						<li>
+							<a href="{{ product.link }}" class="title">{{product.post_title}}</a>
+						</li>
+					{% endfor %}
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>

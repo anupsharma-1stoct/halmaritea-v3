@@ -1,0 +1,22 @@
+<div class="container">
+	<div class="row flex-sm-row-reverse">
+		<div class="col-12 col-md-12 col-lg-6 text-section" data-aos="fade-left" data-aos-duration="500" data-aos-delay="100">
+			<h2>{{attributes.title}}</h2>
+			<p>{{attributes.description}}</p>
+		</div>
+		<div class="col-12 col-md-12 col-lg-6" data-aos="fade-right" data-aos-duration="500" data-aos-delay="100">
+			<div class="image_box">
+        {{ wp_twig_image({
+          id: attributes.image.id,
+        }) | raw }}
+			</div>
+		</div>
+	</div>
+
+	<div class="row text-center">
+		<div class="col-12" data-aos="fade-up" data-aos-duration="500" data-aos-delay="100">
+			<h3>{{attributes['sub-title']}}</h3>
+			<p class="sub-dec">{{attributes['sub-description']}}</p>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,21 @@
+<article class="tease tease-{{post.post_type}}" id="tease-{{post.ID}}">
+	{% block content %}
+		<div class="d-flex justify-content-start align-items-center ">
+			<div class="image-box">
+				{% if post.thumbnail %}
+          {{ wp_twig_image({
+            id: post.thumbnail.id,
+          }) | raw }}
+				{% endif %}
+			</div>
+			<div class="text-wrap">
+				<h4 class="h2">{{post.title}}</h4>
+				{% if post.custom.designation %}
+					<span>{{ post.custom.designation }}</span>
+				{% endif %}
+
+			</div>
+		</div>
+		<span class="content">{{post.content}}</span>
+	{% endblock %}
+</article>

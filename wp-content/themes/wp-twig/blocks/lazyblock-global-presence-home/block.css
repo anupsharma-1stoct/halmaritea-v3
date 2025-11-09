@@ -1,0 +1,29 @@
+.wp-block-lazyblock-global-presence-home h2 {
+  font-size: 47px;
+  margin: 0;
+  font-family: "Marcellus", serif;
+  color: #343A42;
+  letter-spacing: 0.2px;
+}
+.wp-block-lazyblock-global-presence-home img {
+  background-color: transparent;
+  padding: 104px 0 40px;
+  max-width: 100%;
+}
+@media (max-width: 1199px){
+  .wp-block-lazyblock-global-presence-home h2 {
+    font-size: 35px;
+  }
+  .wp-block-lazyblock-global-presence-home img {
+    padding: 60px 0 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wp-block-lazyblock-global-presence-home h2 {
+    font-size: 24px;
+  } 
+  .wp-block-lazyblock-global-presence-home img {
+    padding: 20px 0;
+  }
+}

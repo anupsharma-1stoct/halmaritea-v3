@@ -1,0 +1,43 @@
+<div class="container text-left">
+    <div class="d-flex align-items-center justify-content-between">
+        <!-- Animate Heading with fade-right -->
+        <h2 data-aos="fade-right" data-aos-duration="600" data-aos-delay="100">Read Our Blog</h2>
+
+        <div class="btn-box">
+            <div class="swiper-button-prev">
+                <svg width="9" height="16" viewBox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7.99994 15L0.999938 8L7.99994 1" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="swiper-button-next">
+                <svg width="9" height="16" viewBox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1.00018 1.00002L8.00018 8.00001L1.00019 15" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swiper Container with Staggered Animations for Each Slide -->
+    <div class="swiper-container swiper-items slider-web">
+        <div class="swiper-wrapper">
+            {% for post in posts %}
+            <div class="swiper-slide" data-aos="zoom-in" data-aos-duration="800"
+                data-aos-delay="{{ loop.index0 * 100 }}">
+                <div class="image-container">
+                    <a href="{{ post.link }}">
+                        {{ wp_twig_image({ id: post.thumbnail.id }) | raw }}
+                    </a>
+                </div>
+                <div class="blog-info">
+                    <p>{{ post.date }}</p>
+                    <h3>
+                        <a href="{{ post.link }}">{{ post.title }}</a>
+                    </h3>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

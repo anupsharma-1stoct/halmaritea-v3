@@ -1,0 +1,63 @@
+<div class="box">
+	<div class="container">
+		<div class="d-sm-flex align-items-end justify-content-between">
+			<div class="text-center text-sm-left d-lg-flex align-items-end" data-aos="fade-down" data-aos-duration="500" data-aos-delay="100">
+				<h2>{{attributes['section-heading']}}</h2>
+				{% if attributes['section-description'] %}
+					<p>{{ attributes['section-description'] }}</p>
+				{% endif %}
+			</div>
+
+			<div class="btn-box">
+				<div class="swiper-button-prev">
+					<svg width="9" height="16" viewbox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M7.99994 15L0.999938 8L7.99994 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</div>
+				<div class="swiper-button-next">
+					<svg width="9" height="16" viewbox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M1.00018 1.00002L8.00018 8.00001L1.00019 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<!-- Slider main container -->
+	<div class="testimonial-box">
+		<div
+			class="swiper-container ">
+			<!-- Additional required wrapper -->
+			<div
+				class="swiper-wrapper">
+				<!-- Slides -->
+				{% for item in testimonial %}
+					<a href="{{site.link}}/testimonials/" class="swiper-slide">
+						<div class="swiper-item" data-aos="fade-up" data-aos-offset="100" data-aos-delay="{{ loop.index0 * 100 }}">
+							{{item.content}}
+
+							<div class="testimonial-footer d-flex justify-content-start align-items-center">
+              <div class="image">
+                  {{ wp_twig_image({
+                    id: item.thumbnail.id,
+                  }) | raw }}
+                  </div>
+								<div class="text-wrap">
+									<h5>{{item.title}}</h5>
+									<p>{{ item.custom.designation }}</p>
+								</div>
+							</div>
+						</div>
+					</a>
+             
+				{% endfor %}
+			</div>
+			<!-- If we need pagination -->
+			<div class="swiper-pagination"></div>
+
+			<!-- If we need navigation buttons -->
+
+		</div>
+	</div>
+</div>

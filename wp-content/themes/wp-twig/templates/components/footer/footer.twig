@@ -1,0 +1,127 @@
+<div class="w-100 footer-contain">
+
+	<div class="top-section">
+		<h5 data-aos="fade-right" data-aos-duration="800">Tea that makes your day!</h5>
+	</div>
+
+	<div class="footer-main">
+		{# <h4 data-aos="fade-left" data-aos-duration="800">Get the new releases,<br/>
+			offers and more...</h4> #}
+      {# <div data-aos="flip-down"> #}
+        {# <div class="email-form-wrapper">
+          {% filter shortcodes %}
+            [mailpoet_form id="1"]
+          {% endfilter %}
+        </div> #}
+      {# </div> #}
+		<div
+			class="container">
+
+			{# instagram slider  #}
+			<div class="swiper-container instagram-slider">
+				<div class="swiper-wrapper">
+					{% for post in instagram_post %}
+            <div class="swiper-slide" data-aos="zoom-in" data-aos-duration="800" data-aos-easing="ease-in-out" data-aos-delay="{{ loop.index0 * 100 }}">
+                <a href="{{ post.permalink }}" target="_blank">
+                  <img alt="instagram-img" onerror="this.onerror=null;this.src='{{ theme_link }}/static/images/placeholder.jpg';" 
+                        src="{{ theme_link }}/static/images/placeholder.jpg" 
+                        data-src="{{ post.media_url }}" width="300" height="300" loading="lazy" class="lazy" />
+                </a>
+            </div>
+          {% endfor %}
+				</div>
+
+				<a href="https://www.instagram.com/halmaritea/" target="_blank" class="btn instagram-button">
+					<svg width="18" height="19" viewbox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path fill-rule="evenodd" clip-rule="evenodd" d="M13 0.5H5C2.23858 0.5 0 2.73858 0 5.5V13.5C0 16.2614 2.23858 18.5 5 18.5H13C15.7614 18.5 18 16.2614 18 13.5V5.5C18 2.73858 15.7614 0.5 13 0.5ZM16.25 13.5C16.2445 15.2926 14.7926 16.7445 13 16.75H5C3.20735 16.7445 1.75549 15.2926 1.75 13.5V5.5C1.75549 3.70735 3.20735 2.25549 5 2.25H13C14.7926 2.25549 16.2445 3.70735 16.25 5.5V13.5ZM13.75 5.75C14.3023 5.75 14.75 5.30228 14.75 4.75C14.75 4.19772 14.3023 3.75 13.75 3.75C13.1977 3.75 12.75 4.19772 12.75 4.75C12.75 5.30228 13.1977 5.75 13.75 5.75ZM9 5C6.51472 5 4.5 7.01472 4.5 9.5C4.5 11.9853 6.51472 14 9 14C11.4853 14 13.5 11.9853 13.5 9.5C13.5027 8.3057 13.0294 7.15957 12.1849 6.31508C11.3404 5.47059 10.1943 4.99734 9 5ZM6.25 9.5C6.25 11.0188 7.4812 12.25 9 12.25C10.5188 12.25 11.75 11.0188 11.75 9.5C11.75 7.9812 10.5188 6.75 9 6.75C7.4812 6.75 6.25 7.9812 6.25 9.5Z" fill="currentColor"/>
+					</svg>
+
+					<span>halmaritea</span>
+				</a>
+			</div>
+
+			<div class="row">
+				<div class="col-12 col-md-6">
+					<div class="row">
+						<div class="col-12 col-sm-6 col-md-8" data-aos="fade-up" data-aos-delay="100" data-aos-duration="600">
+							<h6>Our Teas</h6>
+							{% include "./footer/footer-menu.twig" with {'items': footer_menu_1.get_items} %}
+						</div>
+
+						<div class="col-12 col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" >
+							<h6>Quick Links</h6>
+							{% include "./footer/footer-menu.twig" with {'items': footer_menu_2.get_items} %}
+						</div>
+					</div>
+				</div>
+
+
+				<div class="col-12 col-md-6">
+					<div class="row">
+						<div class="col-12 col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="300" data-aos-duration="800" >
+							<h6>Other Links</h6>
+							{% include "./footer/footer-menu.twig" with {'items': footer_menu_3.get_items} %}
+						</div>
+						<div class="col-12 col-sm-6 col-md-8" data-aos="fade-up" data-aos-delay="400" data-aos-duration="900" >
+							<h6>India Office</h6>
+							<p class="address">{{footer_address}}</p>
+              <p>Phone– <a href="tel:+91 33 40622225">+91 33 40622225/6</a></p>
+              <p class="contact">Email– <a href="mailto:soham@amarawatitea.com">soham@amarawatitea.com</a></p>
+							<h6>Social with us</h6>
+							<div class="d-flex justify-content-start align-items-center flex-wrap gap-2 gap-xl-3">
+								<a href={{ facebook_link }} target="_blank" class="icon-box">
+									<svg width="10" height="18" viewbox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M7.70902 3.1312H5.27459C4.82641 3.1312 4.46311 3.49452 4.46311 3.94268V6.37711H7.70902C7.80128 6.37506 7.88884 6.418 7.94369 6.49225C7.99855 6.5665 8.01397 6.66274 7.98492 6.75038L7.38443 8.53563C7.32908 8.69947 7.17596 8.81023 7.00303 8.81153H4.46311V14.8976C4.46311 15.1216 4.28143 15.3033 4.05738 15.3033H2.02869C1.80461 15.3033 1.62295 15.1216 1.62295 14.8976V8.81153H0.405738C0.181657 8.81153 0 8.62984 0 8.40579V6.78284C0 6.55879 0.181657 6.37711 0.405738 6.37711H1.62295V3.94268C1.62295 2.15002 3.07622 0.696777 4.86885 0.696777H7.70902C7.93306 0.696777 8.11475 0.878434 8.11475 1.10252V2.72547C8.11475 2.94955 7.93306 3.1312 7.70902 3.1312Z" fill="currentColor"/>
+									</svg>
+								</a>
+
+								<a href="https://www.instagram.com/halmaritea/" target="_blank" class="icon-box">
+									<svg width="18" height="18" viewbox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M11.5165 0.696777H5.02466C2.78384 0.696777 0.967285 2.51333 0.967285 4.75415V11.246C0.967285 13.4868 2.78384 15.3033 5.02466 15.3033H11.5165C13.7573 15.3033 15.5738 13.4868 15.5738 11.246V4.75415C15.5738 2.51333 13.7573 0.696777 11.5165 0.696777ZM14.1538 11.246C14.1493 12.7006 12.9711 13.8788 11.5165 13.8833H5.02466C3.56997 13.8788 2.39182 12.7006 2.38737 11.246V4.75415C2.39182 3.29946 3.56997 2.12131 5.02466 2.11686H11.5165C12.9711 2.12131 14.1493 3.29946 14.1538 4.75415V11.246ZM12.1251 4.95702C12.5733 4.95702 12.9365 4.59371 12.9365 4.14555C12.9365 3.69739 12.5733 3.33407 12.1251 3.33407C11.6769 3.33407 11.3136 3.69739 11.3136 4.14555C11.3136 4.59371 11.6769 4.95702 12.1251 4.95702ZM8.27056 4.34842C6.25382 4.34842 4.61892 5.98331 4.61892 8.00006C4.61892 10.0168 6.25382 11.6517 8.27056 11.6517C10.2873 11.6517 11.9222 10.0168 11.9222 8.00006C11.9244 7.03091 11.5403 6.10085 10.855 5.41557C10.1697 4.73029 9.23971 4.34626 8.27056 4.34842ZM6.03901 8.00006C6.03901 9.23253 7.0381 10.2316 8.27056 10.2316C9.50303 10.2316 10.5021 9.23253 10.5021 8.00006C10.5021 6.76759 9.50303 5.7685 8.27056 5.7685C7.0381 5.7685 6.03901 6.76759 6.03901 8.00006Z" fill="currentColor"/>
+									</svg>
+								</a>
+
+								<a href={{ twitter_link }} target="_blank" class="icon-box">
+									<svg width="14" height="14" viewbox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M11.025 0.656006H13.172L8.482 6.03001L14 13.344H9.68L6.294 8.90901L2.424 13.344H0.275L5.291 7.59401L0 0.657006H4.43L7.486 4.71001L11.025 0.656006ZM10.27 12.056H11.46L3.78 1.87701H2.504L10.27 12.056Z" fill="currentColor"/>
+									</svg>
+								</a>
+
+								<a href="https://www.linkedin.com/company/halmari-tea-estate/" target="_blank" class="icon-box">
+									<svg width="18" height="18" viewbox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M2.01651 0.696777H13.3772C14.2735 0.696777 15.0001 1.4234 15.0001 2.31973V13.6804C15.0001 14.5767 14.2735 15.3033 13.3772 15.3033H2.01651C1.12017 15.3033 0.393555 14.5767 0.393555 13.6804V2.31973C0.393555 1.4234 1.12017 0.696777 2.01651 0.696777ZM4.45093 12.8689C4.67501 12.8689 4.85667 12.6872 4.85667 12.4632V6.78284C4.85667 6.55879 4.67501 6.37711 4.45093 6.37711H3.23372C3.00964 6.37711 2.82798 6.55879 2.82798 6.78284V12.4632C2.82798 12.6872 3.00964 12.8689 3.23372 12.8689H4.45093ZM3.84233 5.56563C3.17007 5.56563 2.62511 5.02067 2.62511 4.34842C2.62511 3.67617 3.17007 3.1312 3.84233 3.1312C4.51458 3.1312 5.05954 3.67617 5.05954 4.34842C5.05954 5.02067 4.51458 5.56563 3.84233 5.56563ZM12.1599 12.8689C12.384 12.8689 12.5657 12.6872 12.5657 12.4632V8.73038C12.5921 7.44079 11.6387 6.3402 10.3585 6.18235C9.46342 6.1006 8.59619 6.51863 8.10257 7.26973V6.78284C8.10257 6.55879 7.92088 6.37711 7.69683 6.37711H6.47962C6.25557 6.37711 6.07388 6.55879 6.07388 6.78284V12.4632C6.07388 12.6872 6.25557 12.8689 6.47962 12.8689H7.69683C7.92088 12.8689 8.10257 12.6872 8.10257 12.4632V9.42014C8.10257 8.74791 8.64756 8.20293 9.31979 8.20293C9.99201 8.20293 10.537 8.74791 10.537 9.42014V12.4632C10.537 12.6872 10.7187 12.8689 10.9427 12.8689H12.1599Z" fill="currentColor"/>
+									</svg>
+								</a>
+                <a href="https://in.pinterest.com/halmaritea/" target="_blank" class="icon-box">
+									<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7.53332 17.95C8.33332 18.1917 9.14166 18.3333 9.99999 18.3333C12.2101 18.3333 14.3297 17.4554 15.8925 15.8926C17.4553 14.3298 18.3333 12.2101 18.3333 10C18.3333 8.90565 18.1178 7.82202 17.699 6.81098C17.2802 5.79993 16.6664 4.88127 15.8925 4.10745C15.1187 3.33363 14.2001 2.7198 13.189 2.30101C12.178 1.88222 11.0943 1.66667 9.99999 1.66667C8.90564 1.66667 7.82201 1.88222 6.81096 2.30101C5.79991 2.7198 4.88125 3.33363 4.10743 4.10745C2.54463 5.67025 1.66666 7.78987 1.66666 10C1.66666 13.5417 3.89166 16.5833 7.03332 17.7833C6.95832 17.1333 6.88332 16.0583 7.03332 15.3167L7.99166 11.2C7.99166 11.2 7.74999 10.7167 7.74999 9.95C7.74999 8.8 8.46666 7.94167 9.28332 7.94167C9.99999 7.94167 10.3333 8.46667 10.3333 9.14167C10.3333 9.85834 9.85832 10.8833 9.61666 11.8667C9.47499 12.6833 10.05 13.4 10.8833 13.4C12.3667 13.4 13.5167 11.8167 13.5167 9.58334C13.5167 7.58334 12.0833 6.21667 10.025 6.21667C7.67499 6.21667 6.29166 7.96667 6.29166 9.80834C6.29166 10.525 6.52499 11.25 6.90832 11.725C6.98332 11.775 6.98332 11.8417 6.95832 11.9667L6.71666 12.875C6.71666 13.0167 6.62499 13.0667 6.48332 12.9667C5.41666 12.5 4.79999 10.9833 4.79999 9.75834C4.79999 7.125 6.66666 4.73334 10.2667 4.73334C13.1333 4.73334 15.3667 6.79167 15.3667 9.525C15.3667 12.3917 13.5917 14.6917 11.05 14.6917C10.2417 14.6917 9.44999 14.2583 9.16666 13.75L8.60832 15.725C8.41666 16.4417 7.89166 17.4 7.53332 17.975V17.95Z" fill="currentColor"/>
+                  </svg>
+								</a>
+                <a href="https://www.youtube.com/c/HalmariTea" target="_blank" class="icon-box">
+									<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8.33332 12.5L12.6583 9.99999L8.33332 7.49999V12.5ZM17.9667 5.97499C18.075 6.36666 18.15 6.89166 18.2 7.55832C18.2583 8.22499 18.2833 8.79999 18.2833 9.29999L18.3333 9.99999C18.3333 11.825 18.2 13.1667 17.9667 14.025C17.7583 14.775 17.275 15.2583 16.525 15.4667C16.1333 15.575 15.4167 15.65 14.3167 15.7C13.2333 15.7583 12.2417 15.7833 11.325 15.7833L9.99999 15.8333C6.50832 15.8333 4.33332 15.7 3.47499 15.4667C2.72499 15.2583 2.24166 14.775 2.03332 14.025C1.92499 13.6333 1.84999 13.1083 1.79999 12.4417C1.74166 11.775 1.71666 11.2 1.71666 10.7L1.66666 9.99999C1.66666 8.17499 1.79999 6.83332 2.03332 5.97499C2.24166 5.22499 2.72499 4.74166 3.47499 4.53332C3.86666 4.42499 4.58332 4.34999 5.68332 4.29999C6.76666 4.24166 7.75832 4.21666 8.67499 4.21666L9.99999 4.16666C13.4917 4.16666 15.6667 4.29999 16.525 4.53332C17.275 4.74166 17.7583 5.22499 17.9667 5.97499Z" fill="currentColor"/>
+                  </svg>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+
+	<div class="container-fluid bottom-footer d-md-flex justify-content-between align-items-center">
+		<p>{{footer_copyright_text}}</p>
+		<div class="d-md-flex justify-content-start align-items-center gap-md-4 mt-4 mt-md-0">
+			<p>We accept:</p>
+			<div class="d-flex justify-content-start align-items-center gap-2">
+				<img src="{{ theme_link }}/static/images/card1.png" width="43" height="30" loading="lazy"  alt="card" class="lazy">
+				<img src="{{ theme_link }}/static/images/card2.png" width="43" height="30" loading="lazy"  alt="card" class="lazy">
+				<img src="{{ theme_link }}/static/images/card3.png" width="43" height="30" loading="lazy"  alt="card" class="lazy">
+			</div>
+		</div>
+	</div>
+
+</div>

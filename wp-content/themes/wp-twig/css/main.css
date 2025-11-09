@@ -1,0 +1,314 @@
+/*!
+* Theme Name: Wp Twig
+* Description: Bootstrap 5 WP theme
+* Author: Itobuz Technologies Private Limited
+*/
+@import 'vendor/swiper.css';
+@import 'woocommerce.css';
+@import 'nav.css';
+@import 'testimonial.css';
+@import 'breadcrumb.css';
+@import 'product.css';
+@import 'footer.css';
+@import 'login.css';
+@import 'blog.css';
+@import 'sidebar.css';
+@import 'blog-details.css';
+@import 'container.css';
+@import 'cart.css';
+@import 'privacy.css';
+@import 'product-details.css';
+@import 'slider.css';
+
+.screen-reader-text {
+  display: none;
+}
+
+body {
+  background: #fff;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.pagination {
+  flex-wrap: wrap;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+}
+.mobile-nav {
+  margin-bottom: 68px;
+}
+
+.mobile-nav .header {
+  padding: 10px 15px;
+}
+.mobile-nav .sticky-header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+body #wpadminbar .my-sticky-header {
+  position: static;
+}
+
+.dropdown-menu-custom {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  z-index: 99999;
+  overflow-y: auto;
+}
+.mobile-menu .close {
+  border: none;
+  padding: 0;
+  background-color: transparent;
+}
+.wp-block-woocommerce-cart-order-summary-shipping-block .wc-block-components-totals-item__label:first-child, 
+.wp-block-woocommerce-cart-order-summary-shipping-block .wc-block-components-totals-item__value strong:first-child {
+  display: none;
+}
+.mobile-menu ul {
+  list-style-type: none;
+  padding: 0 15px;
+  margin: 0;
+  display: list-item;
+}
+
+.mobile-menu ul li {
+  padding: 12px 0;
+  border-bottom: 1px solid #E9E9E9;
+}
+
+.mobile-menu ul li:last-child {
+  border-width: 0;
+}
+
+.register-login-box {
+  background-color: #F5F6F7;
+  padding: 15px 0;
+}
+
+.mobile-nav .wmc-current-currency {
+  padding-left: 0 !important;
+}
+
+.cart-icon {
+  position: relative;
+}
+
+/* .red-circle {
+  width: 7px;
+  height: 7px;
+  background-color: #EA2222;
+  border-radius: 50%;
+  position: absolute;
+  right: 0;
+  top: 5px;
+} */
+
+.close {
+  margin-right: 15px;
+}
+
+.rating {
+  color: #FEB808;
+}
+
+.subscribe-btn {
+  padding: 0;
+}
+
+.navbar .wmc-open-dropdown-currencies,
+.mobile-nav .wmc-open-dropdown-currencies {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid black;
+  left: 80%;
+}
+
+.navbar .wmc-open-dropdown-currencies:after,
+.mobile-nav .wmc-open-dropdown-currencies:after {
+  display: none !important;
+}
+
+.navbar .wmc-current-currency,
+.navbar .wmc-sub-currency,
+.mobile-nav .wmc-current-currency,
+.mobile-nav .wmc-sub-currency {
+  border: 0 !important;
+}
+
+.navbar .wmc-current-currency,
+.navbar .wmc-currency a,
+.mobile-nav .wmc-current-currency,
+.mobile-nav .wmc-currency a {
+  font-size: 14px;
+  color: #5E5E5E;
+  font-weight: 500 !important;
+  font-family: "Urbanist", sans-serif;
+}
+
+.navbar .wmc-currency a:hover,
+.mobile-nav .wmc-currency a:hover {
+  font-weight: 500;
+  color: #07a752;
+}
+
+/* Product page design on 9th August */
+.woocommerce nav.woocommerce-pagination ul {
+  border: 0 !important
+}
+
+.woocommerce nav.woocommerce-pagination ul li {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin: 0 5px !important;
+}
+
+.woocommerce nav.woocommerce-pagination ul li a,
+.woocommerce nav.woocommerce-pagination ul li span {
+  width: 100%;
+  height: 100%;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #0a6c1a;
+  transition: all 0.3s ease;
+}
+
+.woocommerce nav.woocommerce-pagination ul li {
+  border: 1px solid #0a6c1a !important;
+}
+
+.woocommerce nav.woocommerce-pagination ul li a:focus,
+.woocommerce nav.woocommerce-pagination ul li a:hover,
+.woocommerce nav.woocommerce-pagination ul li span.current {
+  background: #3bac4d !important;
+  color: #ffffff !important;
+}
+
+.info_section {
+  padding: 100px 0 150px;
+}
+.woocommerce-multi-currency.wmc-shortcode.plain-vertical .wmc-currency-wrapper .wmc-sub-currency .wmc-currency {
+  padding: 5px 10px !important;
+}
+#add_payment_method #payment, .woocommerce-cart #payment, .woocommerce-checkout #payment, .woocommerce .woocommerce-customer-details address {
+  border: 1px solid #079a22 !important;
+  background: #c7e2cc36 !important;
+  border-radius: 10px !important;
+  margin: 20px 0;
+}
+.wc-block-cart__empty-cart__title.with-empty-cart-icon {
+  position: relative;
+  width: 300px;
+  height: 120px;
+  text-align: center;
+  margin: auto;
+}
+#google_language_translator select.goog-te-combo {
+  padding: 10px 5px !important;
+  border-radius: 5px !important;
+}
+.woocommerce-multi-currency.wmc-shortcode.plain-vertical .wmc-currency-wrapper span.wmc-current-currency {
+  padding: 0 !important;
+  padding-right: 20px !important;
+  padding-left: 10px !important;
+}
+.navbar .wmc-open-dropdown-currencies, .mobile-nav .wmc-open-dropdown-currencies {
+  left: 85% !important;
+}
+#hu-revoke.hu-position-bottom-left {
+  left: 8px !important;
+}
+.woocommerce-account-fields .create-account {
+  padding: 0 !important;
+}
+.checkout-section .woocommerce-info {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1199px) {
+
+  .info_section {
+    padding: 50px 0 80px;
+  }
+
+  .lower-section p,
+  .post-type-archive-product span.price,
+  .add_to_cart_button,
+  .filter-text,
+  .post-type-archive-product .before-shop-loop p {
+    font-size: 14px !important;
+  }
+
+  .filter-btn,
+  select.orderby {
+    font-size: 12px;
+    margin: 0 3px;
+  }
+  .mobile-nav {
+    margin-bottom: 52px;
+}
+/* #wpadminbar {
+
+} */
+}
+
+@media (max-width: 767px) {
+
+  /* product list */
+  .post-type-archive-product .info_section .logo_box {
+    margin-bottom: 30px;
+  }
+
+  .post-type-archive-product .product_item {
+    margin-bottom: 50px;
+  }
+
+  .post-type-archive-product h3.entry-title a {
+    font-size: 18px;
+  }
+
+  .post-type-archive-product h2.title {
+    margin: 30px auto;
+    font-size: 20px;
+    padding: 0 20px;
+    line-height: 30px;
+  }
+}
+
+.swiper-button-next svg,
+.swiper-button-prev svg {
+  width: 10px !important;
+}
+#hu-cookies-notice-about,
+#hu-cookies-notice-consent {
+  display: none !important;
+}
+
+

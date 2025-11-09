@@ -1,0 +1,33 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	<nav aria-label="breadcrumb">
+		<div class="breadcrumb-wrapper">
+			<div class="container">
+				<ul class="breadcrumb woocommerce-breadcrumb">
+						<li class="breadcrumb-item">
+							<a href="{{site.link}}">Home</a>
+						</li>
+						<li class="breadcrumb-item">Updates</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+  
+	<div class="blog_wrap">
+		<div class="container">
+			<div class="row">
+				<div class="content-wrapper col-md-12">
+        <h1 class="page-title">Archives: Recent updates</h1>
+					{% for post in posts %}
+						{% include ['components/tease-'~post.post_type~'.twig', 'components/tease.twig'] %}
+					{% endfor %}
+
+					{% include 'components/pagination.twig' with { pagination: posts.pagination({show_all: false, mid_size: 3, end_size: 2}) } %}
+				</div>
+			</div>
+		</div>
+	</div>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+	<div class="breadcrumb-wrapper">
+		<div class="container">
+			<ul class="breadcrumb woocommerce-breadcrumb">
+				<li class="breadcrumb-item">
+					<a href="{{site.link}}">Home</a>
+				</li>
+				<li class="breadcrumb-item">{{post.title}}</li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="content-wrapper blog-details">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8">
+				<article class="post-type-{{ post.post_type }}" id="post-{{ post.ID }}">
+          <h1 class="heading">{{post.title}}</h1>
+					<div class="img_box">
+						{{ wp_twig_image({
+              id: post.thumbnail.id,
+              lazy: false,
+              lazy_class: 'no-lazy',
+						}) | raw }}
+					</div>
+					<section class="article-content">
+						<div class="blog-author d-flex align-items-center text-muted justify-content-start gap-2">
+							<p class="d-flex align-items-center gap-2 mb-0">
+								<img src="{{ theme_link }}/static/images/calender.png" width="16" height="18"
+									class="d-block m-auto img-fluid" alt="calender">
+								<time datetime="{{ post.date|date('Y-m-d H:i:s') }}">{{ post.date }}</time>
+							</p>
+							<span class="mx-2" style="color: #C1C4D1">|</span>
+							<p>By
+								<a href="{{post.author.path}}">
+									{{ post.author.name }}
+								</a>
+							</p>
+						</div>
+						<div class="article-body">
+							{{post.content}}
+						</div>
+						<footer class="entry-footer">
+							<span class="cat-links">
+								{% set categories = post.terms('category') %}
+
+								{% if categories is not empty %}
+								Posted in:
+								{% for category in categories %}
+								<a href="{{ category.link }}">{{ category.name }}</a>{% if not loop.last %}, {% endif %}
+								{% endfor %}
+								{% endif %}
+
+							</span>
+							<span class="tags-links">
+								{% set tags = post.terms('post_tag') %}
+								{% if tags is not empty %}
+								Tags:
+								{% for tag in tags %}
+								<a href="{{ tag.link }}">{{ tag.name }}</a>{% if not loop.last %}, {% endif %}
+								{% endfor %}
+								{% endif %}
+							</span>
+						</footer>
+					</section>
+
+				</article>
+        {% if related_posts|length > 0 %}
+          <h3>Related Posts</h3>
+          <div class="row">
+            {% for related_post in related_posts %}
+            <div class="latest-post col-sm-6 col-xl-4 mb-3">
+              <div class="blog-info">
+                <a href="{{ related_post.link }}">
+                  <div class="image-container">
+                    {{ wp_twig_image({
+                      id: related_post.image_id,
+                    }) | raw }}
+                  </div>
+                </a>
+                <h3>
+                  <a href="{{ related_post.link }}" class="title">{{related_post.title}}</a>
+                </h3>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+			</div>
+
+			{% include "sidebar.twig" %}
+		</div>
+	</div>
+</div>
+<!-- /content-wrapper -->
+{% endblock %}

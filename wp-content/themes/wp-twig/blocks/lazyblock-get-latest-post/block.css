@@ -1,0 +1,171 @@
+.wp-block-lazyblock-get-latest-post {
+  padding: 150px 0;
+}
+
+.wp-block-lazyblock-get-latest-post h2 {
+  color: #28333E;
+  font-size: 47px;
+  letter-spacing: -0.2px;
+  font-family: "Marcellus", serif;
+  font-weight: 400;
+  margin: 0;
+}
+
+.wp-block-lazyblock-get-latest-post .btn-box {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 16px;
+}
+
+.wp-block-lazyblock-get-latest-post .swiper-items {
+  margin-top: 80px;
+}
+
+.wp-block-lazyblock-get-latest-post .swiper-button-prev,
+.wp-block-lazyblock-get-latest-post .swiper-button-next {
+  position: static;
+  width: 48px;
+  height: 48px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  border: 1px solid #BDBDBD;
+  transition: all 0.3s ease;
+}
+
+.wp-block-lazyblock-get-latest-post .swiper-button-prev:hover,
+.wp-block-lazyblock-get-latest-post .swiper-button-next:hover {
+  background-color: #FEB808;
+  border: 1px solid #FEB808;
+}
+
+.wp-block-lazyblock-get-latest-post .swiper-button-prev:after,
+.wp-block-lazyblock-get-latest-post .swiper-button-next:after {
+  display: none;
+}
+
+.wp-block-lazyblock-get-latest-post .swiper-button-prev svg,
+.wp-block-lazyblock-get-latest-post .swiper-button-next svg {
+  color: #828282
+}
+
+.wp-block-lazyblock-get-latest-post .swiper-button-prev:hover svg,
+.wp-block-lazyblock-get-latest-post .swiper-button-next:hover svg {
+  color: #41341C;
+}
+
+.wp-block-lazyblock-get-latest-post p,
+.wp-block-lazyblock-get-latest-post h3 a {
+  color: #5A5F64;
+  font-weight: 500;
+  font-size: 16px;
+  font-family: "Urbanist", sans-serif;
+  margin-bottom: 0;
+}
+
+.wp-block-lazyblock-get-latest-post h3 {
+  margin-top: 12px;
+}
+
+.wp-block-lazyblock-get-latest-post h3 a {
+  font-size: 20px;
+  color: #000000;
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+}
+
+.wp-block-lazyblock-get-latest-post h3 a:hover {
+  color: #07a752;
+}
+
+.wp-block-lazyblock-get-latest-post .image-container {
+  max-height: 271px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 25px;
+  object-fit: cover;
+}
+
+.wp-block-lazyblock-get-latest-post .image-container img {
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+.wp-block-lazyblock-get-latest-post .image-container:hover img {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+@media (max-width: 1199px) {
+  .wp-block-lazyblock-get-latest-post .swiper-items {
+    margin-top: 40px;
+  }
+
+  .wp-block-lazyblock-get-latest-post {
+    padding: 80px 0;
+  }
+
+  .wp-block-lazyblock-get-latest-post h2 {
+    font-size: 35px;
+  }
+
+  .wp-block-lazyblock-get-latest-post .swiper-button-prev,
+  .wp-block-lazyblock-get-latest-post .swiper-button-next {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wp-block-lazyblock-get-latest-post h2 {
+    font-size: 24px;
+  }
+
+  .wp-block-lazyblock-get-latest-post .swiper-button-prev,
+  .wp-block-lazyblock-get-latest-post .swiper-button-next {
+    width: 36px;
+    height: 36px;
+  }
+
+  .wp-block-lazyblock-get-latest-post .swiper-items {
+    margin-top: 26px;
+  }
+
+  .wp-block-lazyblock-get-latest-post {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .wp-block-lazyblock-get-latest-post {
+    padding: 35px 0;
+  }
+
+  .wp-block-lazyblock-get-latest-post .image-container img {
+    width: 100%;
+  }
+
+  .wp-block-lazyblock-get-latest-post .image-container {
+    margin: 0;
+    width: 35%;
+  }
+
+  .wp-block-lazyblock-get-latest-post .blog-info {
+    width: 65%;
+    padding-left: 15px;
+  }
+
+  .wp-block-lazyblock-get-latest-post .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    height: 120px;
+  }
+
+  .wp-block-lazyblock-get-latest-post h3 {
+    margin: 0;
+    margin-top: 10px;
+  }
+
+}

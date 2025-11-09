@@ -1,0 +1,186 @@
+/* Custom button style goes here  */
+.wp-block-lazyblock-product-slider-homepage {
+  padding-bottom: 65px;
+  padding-top: 150px;
+  border-bottom: 1px solid #D6DCE1;
+}
+
+.wp-block-lazyblock-product-slider-homepage h2 {
+  color: #343A42;
+  font-size: 47px;
+  letter-spacing: -0.2px;
+  font-family: "Marcellus", serif;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.wp-block-lazyblock-product-slider-homepage p {
+  color: #343A42;
+  font-size: 20px;
+  font-weight: 500;
+  font-family: "Urbanist", sans-serif;
+
+}
+
+.wp-block-lazyblock-product-slider-homepage .swiper-slide p {
+  display: none;
+}
+.wp-block-lazyblock-product-slider-homepage .swiper-slide a.title {
+  letter-spacing: 0.1px;
+  font-weight: 400;
+  font-size: 30px;
+  color: #343A42;
+  font-family: "Marcellus", serif;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: block;
+}
+.wp-block-lazyblock-product-slider-homepage .swiper-slide a.title:hover {
+  color: #07a752;
+}
+.wp-block-lazyblock-product-slider-homepage .swiper-slide a.title img {
+  transition: all 0.3s ease;
+}
+.wp-block-lazyblock-product-slider-homepage .swiper-slide a.title:hover img {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+.wp-block-lazyblock-product-slider-homepage .swiper-slide .tag {
+  color: #FFFFFF;
+  background-color: #343A42;
+  padding: 2px 10px;
+  font-weight: 400;
+  font-size: 18px;
+  font-family: "Urbanist", sans-serif;
+  border-radius: 3px;
+}
+
+.image-box {
+  position: relative;
+}
+
+.wp-block-lazyblock-product-slider-homepage .price-box {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #FEB808;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 18%;
+  right: 5px;
+}
+
+.wp-block-lazyblock-product-slider-homepage .price-box p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #41341C;
+  line-height: 16px;
+  display: block;
+}
+
+.wp-block-lazyblock-product-slider-homepage .swiper-pagination-bullet-active {
+  background-color: #343A42;
+}
+
+.wp-block-lazyblock-product-slider-homepage .btn_link {
+  color: #3AAC4C;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: "Urbanist", sans-serif;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: 1px solid #3AAC4C;
+  border-radius: 10px;
+  padding: 10px 20px;
+  text-transform: capitalize;
+}
+.wp-block-lazyblock-product-slider-homepage .btn_link.btn_link_web {
+  background-color: #3AAC4C;
+  padding: 20px 50px;
+  color: #ffffff;
+  font-size: 20px;
+}
+.wp-block-lazyblock-product-slider-homepage .btn_link.btn_link_web:hover {
+  color: #3AAC4C;
+  background-color: transparent;
+}
+.swiper-slide.mobile-nav {
+  height: auto;
+}
+.wp-block-lazyblock-product-slider-homepage .swiper-container-autoheight .swiper-wrapper {
+  padding-bottom: 50px;
+}
+
+@media (max-width: 1199px){
+  .wp-block-lazyblock-product-slider-homepage h2 {
+    font-size: 35px;
+  }
+  .wp-block-lazyblock-product-slider-homepage p {
+    font-size: 15px;
+  }
+  .wp-block-lazyblock-product-slider-homepage .swiper-slide a.title {
+    font-size: 22px;
+  }
+  .wp-block-lazyblock-product-slider-homepage .swiper-slide p {
+    font-size: 16px;
+  }
+  .wp-block-lazyblock-product-slider-homepage .swiper-slide .tag {
+    font-size: 15px;
+  }
+  .wp-block-lazyblock-product-slider-homepage .price-box {
+    width: 60px;
+    height: 60px;
+  }
+  .wp-block-lazyblock-product-slider-homepage .price-box p {
+    font-size: 12px;
+    line-height: 14px;
+  }
+  .wp-block-lazyblock-product-slider-homepage .swiper-slide .tag {
+    font-size: 15px;
+  }
+  .wp-block-lazyblock-product-slider-homepage {
+    padding-top: 80px;
+    padding-bottom: 45px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wp-block-lazyblock-product-slider-homepage h2 {
+    font-size: 24px;
+  }
+
+  .wp-block-lazyblock-product-slider-homepage p {
+    font-size: 18px;
+  }
+
+  .wp-block-lazyblock-product-slider-homepage .swiper-slide a.title,
+  .wp-block-lazyblock-product-slider-homepage .swiper-slide .tag {
+    font-size: 16px;
+  }
+
+  .wp-block-lazyblock-product-slider-homepage .price-box {
+    width: 62px;
+    height: 62px;
+  }
+
+  .wp-block-lazyblock-product-slider-homepage .swiper-slide .price-box p {
+    font-size: 12px;
+  }
+
+  .wp-block-lazyblock-product-slider-homepage .swiper-slide p {
+    font-size: 14px;
+  }
+
+  .wp-block-lazyblock-product-slider-homepage {
+    padding-bottom: 0;
+    padding-top: 35px;
+  }
+  .wp-block-lazyblock-product-slider-homepage .swiper-container-autoheight .swiper-wrapper {
+    padding-bottom: 30px;
+  }
+}

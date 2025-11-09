@@ -1,0 +1,26 @@
+<article class="tease tease-{{post.post_type}}" id="tease-{{post.ID}}">
+	{% block content %}
+  <div class="media" >
+    <div class="row">
+      <div class="col-md-4">
+        <div class="img_box">
+          <a href="{{post.link}}">
+              {% if post.thumbnail %}
+              {{ wp_twig_image({
+                id: post.thumbnail.id,
+              }) | raw }}
+            {% endif %}
+          </a>
+        </div>
+      </div>
+      
+      <div class="col-md-6 d-flex flex-column blog-container">
+        <h2 class="title">
+          <a href="{{post.link}}">{{post.title}}</a>
+        </h2>
+        <p class="intro">{{post.excerpt.length(20)}}</p>
+      </div>
+      </div>
+    </div>
+	{% endblock %}
+</article>

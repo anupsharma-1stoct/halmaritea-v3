@@ -1,0 +1,15 @@
+<div class="container-fluid tour_images">
+	<div class="row">
+		{% for inner in attributes.images %}
+			<div class="col-6 col-sm-4 col-md-3 col-xxl-2">
+				<div class="image_box">
+					<a href="{{inner.image['url']}}" data-aos="zoom-in" data-aos-duration="300" data-aos-delay="{{ loop.index0 * 50 }}">
+            {{ wp_twig_image({
+              id: inner.image.id,
+            }) | raw }}
+					</a>
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+</div>

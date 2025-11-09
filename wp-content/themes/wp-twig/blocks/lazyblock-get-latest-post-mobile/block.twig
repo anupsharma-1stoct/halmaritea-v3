@@ -1,0 +1,22 @@
+<div class="text-left mb-5 latest-post">
+	<h2>Recent Posts:</h2>
+	{% for post in posts[-3:] %}
+	<div class="posts">
+		<div class="image-container">
+			<a href="{{ post.link }}">
+				{{ wp_twig_image({
+				id: post.thumbnail.id,
+				}) | raw }}
+			</a>
+		</div>
+		<div class="blog-info">
+			<h3>
+				<a href="{{ post.link }}">
+					{{ post.title }}
+				</a>
+			</h3>
+			<p>{{ post.date }}</p>
+		</div>
+	</div>
+	{% endfor %}
+</div>

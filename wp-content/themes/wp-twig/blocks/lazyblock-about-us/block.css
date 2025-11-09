@@ -1,0 +1,154 @@
+.wp-block-lazyblock-about-us {
+  padding: 50px 0 80px;
+  background-color: #F5F6F7;
+}
+
+.wp-block-lazyblock-about-us .container,
+.wp-block-lazyblock-faq-content-section-home-page .container, 
+.wp-block-lazyblock-info-section-v2 .container, 
+.wp-block-lazyblock-well-being-topic-home .container, 
+.wp-block-lazyblock-get-latest-post .container {
+  max-width: 1260px;
+}
+
+.wp-block-lazyblock-about-us p {
+  font-size: 18px;
+  color: #5A5F64;
+  font-weight: 400;
+}
+.wp-block-lazyblock-about-us p img {
+  animation: kettle 2s linear infinite;
+  transition: all 0.3s ease;
+}
+@keyframes kettle {
+  0%, 100% {
+    transform: rotate(20deg);
+  }
+  50% {
+    transform: rotate(-50deg);
+  }
+}
+
+.wp-block-lazyblock-about-us h1 {
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.2px;
+  color: #343A42;
+  font-size: 47px;
+  margin-bottom: 30px;
+  font-family: "Marcellus", serif;
+}
+
+.wp-block-lazyblock-about-us p,
+.wp-block-lazyblock-about-us span {
+  font-family: "Urbanist", sans-serif;
+}
+
+.wp-block-lazyblock-about-us span {
+  font-size: 20px;
+  color: #343A42;
+  font-weight: 500;
+}
+
+.wp-block-lazyblock-about-us p:first-child {
+  margin-bottom: 80px;
+}
+
+.wp-block-lazyblock-about-us h2 {
+  font-size: 56px;
+  margin-bottom: 80px;
+  font-family: "Marcellus", serif;
+  color: #343A42;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.2px;
+}
+
+.wp-block-lazyblock-about-us .video {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.wp-block-lazyblock-about-us .video {
+  max-width: 495px;
+  width: 100%;
+}
+
+.mfp-container {
+  height: 100vh !important;
+  overflow: hidden;
+}
+
+.video-box {
+  overflow: hidden;
+  display: inline-block;
+  border-radius: 16px;
+}
+
+.popup-youtube {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1s ease;
+}
+.popup-youtube video {
+  width: 100%;
+  height: 100%;
+}
+
+.popup-youtube:hover {
+  transform: scale(1.1);
+}
+
+#videoWrapper {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .wp-block-lazyblock-about-us h2 {
+    font-size: 35px;
+    margin-bottom: 35px;
+  }
+
+  .wp-block-lazyblock-about-us h1 {
+    font-size: 30px;
+  }
+
+  .wp-block-lazyblock-about-us p:first-child {
+    margin-bottom: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wp-block-lazyblock-about-us .video {
+    margin-bottom: 30px;
+  }
+
+  .wp-block-lazyblock-about-us h1 {
+    font-size: 30px;
+  }
+
+  .wp-block-lazyblock-about-us h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .wp-block-lazyblock-about-us span {
+    font-size: 18px;
+  }
+
+}
+
+@media (max-width: 575px) {
+  .wp-block-lazyblock-about-us p:first-child {
+    margin-bottom: 28px;
+  }
+
+  .wp-block-lazyblock-about-us {
+    padding: 33px 0 52px;
+  }
+}
+.video-popup .mfp-content {
+  margin: 0 auto;
+  max-width: 640px;
+}

@@ -1,0 +1,17 @@
+<div class="contact-section">
+	<div class="container">
+		<h2 data-aos="fade-right" data-aos-duration="500" data-aos-delay="100">{{attributes.title}}</h2>
+		<div class="row justify-content-center">
+			{% for inner in attributes['contact-item'] %}
+				<div class="col-12 col-md-6 col-lg-4 col mb-4 md-lg-0">
+					<div class="card" data-aos="zoom-in" data-aos-duration="500" data-aos-easing="linear" data-aos-offset="100" data-aos-delay="{{ loop.index0 * 100 }}">
+						<h5 class="title">{{ inner['title'] }}</h5>
+						<h6>{{ inner['company-name'] }}</h6>
+						<p>{{ inner['address'] }}</p>
+						<p class='m-0'>{{ inner['email'] }}</p>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>

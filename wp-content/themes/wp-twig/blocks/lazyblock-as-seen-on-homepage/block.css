@@ -1,0 +1,46 @@
+/* Custom button style goes here  */
+.wp-block-lazyblock-as-seen-on-homepage {
+  padding: 100px 0;
+  background-color: #fff;
+}
+
+.wp-block-lazyblock-as-seen-on-homepage p {
+  font-size: 24px;
+  font-weight: 500;
+  color: #343A42;
+  font-family: "Urbanist", sans-serif;
+  white-space: nowrap;
+}
+.wp-block-lazyblock-as-seen-on-homepage .container {
+  max-width: 1260px;
+}
+@media (max-width: 991px) {
+  .wp-block-lazyblock-as-seen-on-homepage picture {
+    width: 20%;
+  }
+  .wp-block-lazyblock-as-seen-on-homepage {
+    padding: 25px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .wp-block-lazyblock-as-seen-on-homepage {
+    padding: 15px 0;
+  }
+
+  .wp-block-lazyblock-as-seen-on-homepage p {
+    font-size: 16px;
+  }
+
+  .wp-block-lazyblock-as-seen-on-homepage picture {
+    width: 15%;
+  }
+}
+
+@media (max-width: 575px) {
+  .wp-block-lazyblock-as-seen-on-homepage picture {
+    width: 70px;
+    display: flex;
+    margin-top: 10px;
+  }
+}

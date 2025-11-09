@@ -1,0 +1,35 @@
+<div class="container-fluid text-center product-slider-sidebar">
+	<div
+		class="swiper-container">
+		<!-- Additional required wrapper -->
+		<div
+			class="swiper-wrapper">
+			<!-- Slides -->
+			{% for product in products %}
+
+				<div class="swiper-slide">
+
+					<div class="image-box">
+						{{ wp_twig_image({
+                      id: product.image_Id,
+                      lazy: false,
+                      lazy_class: 'no-lazy',
+                  }) | raw }}
+					</div>
+					<a href="{{product.product_url}}" class="title">{{product.name}}</a>
+					<div class="d-flex justify-content-center gap-3 align-items-center price-text">
+						<p></p>
+            <p data-inr="{{product.rate_per_hundredCups_INR}}" data-usd="{{product.rate_per_hundredCups_USD}}" data-price="multiple-currency">{{product.default_price}}</p>
+
+					</div>
+					<a href="{{product.product_url}}" class='btn btn-warning'>
+						buy now
+					</a>
+				</div>
+			{% endfor %}
+		</div>
+
+		<!-- If we need pagination -->
+		<div class="swiper-pagination"></div>
+	</div>
+</div>

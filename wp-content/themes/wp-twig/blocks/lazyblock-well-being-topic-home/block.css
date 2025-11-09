@@ -1,0 +1,61 @@
+.wp-block-lazyblock-well-being-topic-home .container {
+  border-top: 1px solid #D6DCE1;
+  border-bottom: 1px solid #D6DCE1;
+  padding: 50px 5px;
+}
+
+.wp-block-lazyblock-well-being-topic-home h4 {
+  font-size: 24px;
+  color: #343A42;
+  font-weight: 500;
+  margin: 0;
+  font-family: "Urbanist", sans-serif;
+  max-width: 200px;
+}
+
+.wp-block-lazyblock-well-being-topic-home a {
+  font-size: 20px;
+  color: #343A42;
+  font-weight: 400;
+  margin: 0;
+  font-family: "Marcellus", serif;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  text-transform: capitalize;
+}
+.wp-block-lazyblock-well-being-topic-home a:hover img {
+  transform: scale(1.1);
+  transition: all 0.3s ease;
+}
+
+.wp-block-lazyblock-well-being-topic-home .img-box {
+  height: 70px;
+  margin-bottom: 10px;
+}
+
+.wp-block-lazyblock-well-being-topic-home img {
+  background-color: transparent;
+  transition: transform 0.3s ease;
+}
+
+.wp-block-lazyblock-well-being-topic-home a:hover {
+  color: #8caa88;
+}
+
+@media (max-width: 991px) {
+  .wp-block-lazyblock-well-being-topic-home h4 {
+    font-size: 20px;
+    margin-bottom: 30px;
+    max-width: 100%;
+    text-align: center;
+  }
+  .wp-block-lazyblock-well-being-topic-home .container {
+    padding-bottom: 0;
+  }
+  .wp-block-lazyblock-well-being-topic-home a {
+    font-size: 16px;
+  }
+  .wp-block-lazyblock-well-being-topic-home .img-box {
+    height: 60px;
+  }
+}

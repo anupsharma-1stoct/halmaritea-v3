@@ -1,0 +1,257 @@
+{% extends "base.twig" %}
+
+{% block content %}
+{# <script>
+console.log({{product_details|json_encode|raw}});
+</script> #}
+<nav aria-label="breadcrumb">
+	<div class="breadcrumb-wrapper">
+		<div class="container">
+			<ul class="breadcrumb woocommerce-breadcrumb">
+				{% for breadcrumb in breadcrumbs %}
+				<li class="breadcrumb-item">
+					{% if loop.last %}
+					  {{ breadcrumb.title }}
+					{% else %}
+					<a href="{{ breadcrumb.url }}">{{ breadcrumb.title }}</a>
+					{% endif %}
+				</li>
+				{% endfor %}
+			</ul>
+		</div>
+	</div>
+</nav>
+
+{% do action('woocommerce_before_single_product') %}
+<div class="product-details product-wrap">
+	<div class="container">
+		</pre>
+		<article itemscope itemtype="http://schema.org/Product" class="single-product-details {{ post.class }}">
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="entry-images">
+						<div class="main-view-page">
+							<div class="thumbnail-img full-screen-img">
+								<img src="{{ post.thumbnail.src }}" alt="{{ post.title}}" id="zoom_01" />
+							</div>
+							<div class="d-flex">
+								<div class="thumbnails">
+									<div class="sideimg">
+                  {% if thumbnails|length > 2 %}
+										<div class="swiper-button-prev">
+											<svg width="9" height="16" viewbox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M7.99994 15L0.999938 8L7.99994 1" stroke="currentColor" stroke-width="1.8"
+													stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</div>
+										<div class="swiper-button-next">
+											<svg width="9" height="16" viewbox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M1.00018 1.00002L8.00018 8.00001L1.00019 15" stroke="currentColor" stroke-width="1.8"
+													stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</div>
+                  {% endif %}
+										<div class="swiper-container product-thumbnails">
+
+											<ul class="swiper-wrapper">
+												{% for item in thumbnails %}
+												<li class="swiper-slide">
+													{{ wp_twig_image({
+													id: item,
+													}) | raw }}
+												</li>
+												{% endfor %}
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row free-shipping-note">
+							<div class="col-12 col-xs-12">
+								<p><b>Free Shipping</b></p>
+								<p>{{shipping_note}}</p>
+							</div>
+							{% if product_type !='simple' %}
+							<div class="col-12 col-xs-12 mt-3">
+								<p><b>Offers</b></p>
+								<p>{{offers}}</p>
+							</div>
+							{% endif %}
+						</div>
+					</div>
+				</div>
+
+        <div class="col-lg-6">
+					<div class="summary entry-summary">
+						{% do action('woocommerce_single_product_summary') %}
+            
+					</div>
+					<div class=" mt-4">
+						<div class="row align-items-center mb-4">
+              {% if looseTea_variants|length > 0 %}
+							<div class="col-12">
+								<div class="row product-box">
+									<div class="col-4 col-md-3 img-box">
+                    <img src={{loose_tea_variations_image}} width="140" height="98"
+                        class="'d-block m-auto'" alt="Sample Pack">
+										 <h5>Loose<br /> Leaf Tea</h5>
+									</div>
+									<div class="col-8 col-md-9">
+										<div class="product-body">
+											<div class="button-box">
+												{% for item in looseTea_variants %}
+												<button data-product-id="{{item.id}}"
+													class="btn btn-outline-success amount-btn js-prod-varient">
+													{{item.weight}}
+												</button>
+												{% endfor %}
+											</div>
+                      {% if rate_per_hundred_cups !='' %}
+                        <p>{{rate_per_hundred_cups}} | {{rate_per_cup}}</p>
+                      {% endif %}
+										</div>
+									</div>
+								</div>
+							</div>
+              {% endif %}
+
+							{% if teaBag_variants|length > 0 %}
+							<div class="col-12">
+								<div class="row product-box">
+									<div class="col-4 col-md-3 img-box">
+										<img src={{tea_bag_variations_image}} width="140" height="98"
+                        class="'d-block m-auto'" alt="Sample Pack">
+										<h5>Tea Bags</h5>
+									</div>
+									<div class="col-8 col-md-9">
+										<div class="product-body">
+											<div class="button-box">
+												{% for item in teaBag_variants %}
+												<button data-product-id="{{item.id}}"
+													class="btn btn-outline-success amount-btn js-prod-varient">
+													{{item.weight}}
+												</button>
+												{% endfor %}
+											</div>
+											{% if tea_bag_text !='' %}
+											<p>{{tea_bag_text}}</p>
+											{% endif %}
+										</div>
+									</div>
+								</div>
+							</div>
+							{% endif %}
+
+              
+
+						</div>
+					</div>
+          <div class="row">
+            <div class="col-12">
+              {% if product_type =='variable' %}
+                {{add_to_cart}}
+              {% endif %}
+              {% if product_type =='simple' %}
+              <div class="d-flex align-items-center sample-product-price">
+                <div class="woocommerce-variation-price">
+                  <span class="price">
+
+                    <ins aria-hidden="true"
+                      ><span class="woocommerce-Price-amount amount"
+                        ><bdi
+                          >{{product_details.regular_price}}</bdi
+                        ></span
+                      ></ins
+                    >
+                </div>
+              {{add_to_cart}}
+            </div>
+            {% endif %}
+            </div>
+          </div>
+
+				</div>
+
+			</div>
+
+
+			{# tab start for desktop #}
+			<div class="tab-view tabs_section">
+				<!-- Tabs navigation -->
+				<ul class="nav nav-tabs" id="myTab" role="tablist">
+					<li class="nav-item" role="presentation">
+						<button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description"
+							type="button" role="tab" aria-controls="description" aria-selected="false">description</button>
+					</li>
+          {% if nutritional_facts !='' %} 
+					<li class="nav-item" role="presentation">
+						<button class="nav-link " id="nutrition-tab" data-bs-toggle="tab" data-bs-target="#nutrition" type="button"
+							role="tab" aria-controls="nutrition" aria-selected="true">Nutrition Facts</button>
+					</li>
+          {% endif %}
+				</ul>
+
+				<!-- Tabs content -->
+				<div class="tab-content mt-3" id="myTabContent">
+					<div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="description-tab">
+						{% do action('woocommerce_after_single_product_summary') %}
+					</div>
+           {% if nutritional_facts !='' %} 
+            <div class="tab-pane fade" id="nutrition" role="tabpanel" aria-labelledby="nutrition-tab">
+              {{nutritional_facts}}
+            </div>
+          {% endif %}
+				</div>
+			</div>
+			{# tab end for desktop #}
+
+			{# accordion start for desktop #}
+			<div class="tab-view tab-mobile">
+				<div class="accordion" id="accordionExample">
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingOne">
+							<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+								aria-expanded="true" aria-controls="collapseOne">
+								description
+							</button>
+						</h2>
+						<div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+							data-bs-parent="#accordionExample">
+							{% do action('woocommerce_after_single_product_summary') %}
+						</div>
+					</div>
+          {% if nutritional_facts !='' %} 
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingTwo">
+							<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+								data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+								Nutrition Facts
+							</button>
+						</h2>
+						<div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+							data-bs-parent="#accordionExample">
+							{{nutritional_facts}}
+						</div>
+					</div>
+          {% endif %}
+
+				</div>
+			</div>
+			{# accordion end for desktop #}
+
+			<div class="mt-5 review">
+				{% do action('product_comments') %}
+			</div>
+
+			<div class="mt-5 product-item">
+				<h3><b>Teas</b> you may like…</h3>
+				{% do action('halmari_related_products', product_details.id) %}
+			</div>
+		</article>
+	</div>
+</div>
+
+{% do action('woocommerce_after_single_product') %}
+
+{% endblock %}

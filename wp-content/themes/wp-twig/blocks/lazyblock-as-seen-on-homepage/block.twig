@@ -1,0 +1,10 @@
+<div class="container d-sm-flex justify-content-between align-items-center">
+	<p class="m-0">As seen on:</p>
+   <div class="d-flex align-items-center justify-content-between ms-sm-5 w-100">
+      {% for inner in attributes['images'] %}
+          {{ wp_twig_image({
+            id: inner['image'].id,
+          }) | raw }}
+      {% endfor %}
+    </div>
+</div>

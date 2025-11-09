@@ -1,0 +1,82 @@
+{% if posts.pagination.pages is not empty %}
+<nav class="pagination-block">
+    <ul class="pagination">
+
+        {# First Page #}
+        {% if posts.pagination.pages|first and posts.pagination.pages|first.current != true %}
+        <li class="page-item first">
+            <a class="page-link" href="{{ posts.pagination.pages|first.link }}">First</a>
+        </li>
+        {% else %}
+        <li class="page-item first disabled">
+            <a class="page-link">First</a>
+        </li>
+        {% endif %}
+
+        {# Previous Page #}
+        {% if posts.pagination.prev %}
+        <li class="page-item prev">
+            <a class="page-link" href="{{ posts.pagination.prev.link }}">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item prev disabled">
+            <a class="page-link">Previous</a>
+        </li>
+        {% endif %}
+
+        {# Display limited pagination numbers #}
+        {% set current_page = posts.pagination.current %}
+        {% set total_pages = posts.pagination.total %} {# Customize this to reflect the total number of pages #}
+        {% set max_visible_pages = 5 %} {# Customize this to show more or fewer pages #}
+
+        {# Always show first two pages #}
+        {% if current_page > 2 %}
+            <li class="page-item"><a class="page-link" href="{{ posts.pagination.pages[0].link }}">1</a></li>
+            {% if current_page > 3 %}
+            <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+        {% endif %}
+
+        {# Show the current page and some pages around it #}
+        {% for page in posts.pagination.pages %}
+            {% if page.title > current_page - 2 and page.title < current_page + 2 %}
+                <li class="page-item {{ page.current ? 'active' : '' }}">
+                    <a class="page-link" href="{{ page.link }}">{{ page.title }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+        {# Show last pages if far away #}
+        {% if current_page < total_pages - 2 %}
+            {% if current_page < total_pages - 3 %}
+            <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+            <li class="page-item">
+                <a class="page-link" href="{{ posts.pagination.pages|last.link }}">{{ total_pages }}</a>
+            </li>
+        {% endif %}
+
+        {# Next Page #}
+        {% if posts.pagination.next %}
+        <li class="page-item next">
+            <a class="page-link" href="{{ posts.pagination.next.link }}">Next</a>
+        </li>
+        {% else %}
+        <li class="page-item next disabled">
+            <a class="page-link">Next</a>
+        </li>
+        {% endif %}
+
+        {# Last Page #}
+        {% if posts.pagination.pages|last and posts.pagination.pages|last.current != true %}
+        <li class="page-item last">
+            <a class="page-link" href="{{ posts.pagination.pages|last.link }}">{{ total_pages }}</a>
+        </li>
+        {% else %}
+        <li class="page-item last disabled">
+            <a class="page-link">{{ total_pages }}</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}

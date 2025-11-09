@@ -1,0 +1,41 @@
+<div class="container-fluid banner-item">
+	<div class="banner-content">
+		<div>
+			{{attributes['text-1']}}
+      <p>{{shipping_note}}</p>
+		</div>
+		{{ wp_twig_image({
+      id: attributes.image1.id,
+    }) | raw }}
+	</div>
+</div>
+
+<div class="banner-item d-none d-sm-block">
+	<div class="banner-content">
+		<div>{{attributes['text-2']}}</div>
+    <div>
+      {{ wp_twig_image({
+        id: attributes.image2.id,
+      }) | raw }}
+    </div>
+	</div>
+</div>
+<div class="banner-item mobile-item d-sm-none">
+	<h6>Sample Pack Available!</h6>
+</div>
+
+<div class="banner-item">
+	<div class="banner-content">
+  {{attributes['text-3']}}
+		<div class="d-none d-sm-block">
+			{{ wp_twig_image({
+        id: attributes.image3.id,
+      }) | raw }}
+		</div>
+		<div class="d-sm-none">
+			{{ wp_twig_image({
+        id: attributes.image4.id,
+      }) | raw }}
+		</div>
+	</div>
+</div>

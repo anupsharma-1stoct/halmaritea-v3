@@ -1,0 +1,47 @@
+tmp/
+litespeed.conf
+prosenjit
+.DS_Store
+node_modules
+wp-content-2
+#Wordpress
+/*.php
+/*.txt
+.htaccess
+wp-admin/
+wp-includes
+*.log
+*.sql
+local-sql/*.xml
+
+.wp-cli
+wp-cli.yml
+wp-content/db-error.php
+wp-content/object-cache.php
+
+
+/wp-content/uploads/wc-logs
+
+# ignore everything in the "wp-content" directory, except:
+wp-content/*/*
+
+## Include uploads
+# !wp-content/uploads/*
+
+# Include theme
+!wp-content/themes/wp-twig
+!wp-content/themes/wp-twig-child
+
+# Include plugins
+#!wp-content/plugins/wp_twig_lazy_blocks
+!wp-content/plugins/woocommerce-multi-currency
+!wp-content/plugins/mailpoet
+
+## Wocoomerce
+wp-content/uploads
+.htaccess.bk
+node-script/output.csv
+readme.html
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+wp-content/db.php

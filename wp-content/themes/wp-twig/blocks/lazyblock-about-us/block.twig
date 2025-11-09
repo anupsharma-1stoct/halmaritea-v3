@@ -1,0 +1,24 @@
+<div class="container text-left">
+	<div class="row">
+		<div class="col-12 col-md-6" data-aos="zoom-in-right" data-aos-duration="800" data-aos-delay="100">
+      <span>{{attributes.title}}</span>
+      <h2>{{attributes.heading}}</h2>
+      {{attributes['video-url']}}
+      <div class="d-sm-none">
+        <p>{{attributes['mobile-description']}}</p>
+      </div>
+
+      <div class="video-box" >
+        <a href="{{attributes.video}}" class="popup-youtube">
+          {{ wp_twig_image({
+              id: attributes.image.id,
+          }) | raw }}
+        </a>
+      </div>
+		</div>
+
+		<div class="col-12 col-md-6 d-none d-sm-block" data-aos="zoom-in-left" data-aos-duration="800" data-aos-delay="200" >
+			{{attributes['right-side-content']}}
+		</div>
+	</div>
+</div>

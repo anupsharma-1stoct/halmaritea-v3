@@ -1,0 +1,36 @@
+{% extends "base.twig" %}
+
+{% set main_grid_class = display_sidebar == 'yes' ? 'col-md-8' : 'col-md-12' %}
+{# {% set site_wrapper_class = 'container' %} #}
+
+{% block content %}
+	<nav aria-label="breadcrumb">
+		<div class="breadcrumb-wrapper">
+			<div class="container">
+				<ul class="breadcrumb woocommerce-breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="{{ site.link }}">home</a>
+					</li>
+					<li class="breadcrumb-item">Checkout</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<div class="checkout-section">
+		<div class="container">
+			<div class="content-wrapper {{ main_grid_class }}">
+				<article class="post-type-{{post.post_type}}" id="post-{{post.ID}}">
+					<section class="article-content">
+						<h1 class="article-h1">{{post.title}}</h1>
+						<div class="article-body">
+							{{post.content}}
+						</div>
+					</section>
+				</article>
+			</div>
+			<!-- /content-wrapper -->
+		</div>
+	</div>
+
+{% endblock %}

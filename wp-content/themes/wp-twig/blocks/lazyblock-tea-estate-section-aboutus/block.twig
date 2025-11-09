@@ -1,0 +1,38 @@
+<div class="tea-section">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-7 text-left">
+				<div class="content">
+          <div data-aos="fade-right" data-aos-duration="500" data-aos-delay="100">
+            <h3>{{attributes.title}}</h3>
+            <p>{{attributes['top-description']}}</p>
+            <p>{{attributes['bottom-description']}}</p>
+          </div>
+          <span class="stamp">
+          {{ wp_twig_image({
+              id: attributes['stamp-image'].id,
+          }) | raw }}
+          </span>
+				</div>
+			</div>
+			<div class="col-9 mx-auto col-lg-5">
+				<div class="image-container">
+          {{ wp_twig_image({
+              id: attributes['tea-image'].id,
+          }) | raw }}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="footer-text">
+	<div class="container">
+		<div class="text-center d-flex justify-content-around align-items-center leave">
+			<h5 class="m-0" data-aos="fade-down" data-aos-duration="500" data-aos-delay="100">{{attributes['info-title']}}</h5>
+      {{ wp_twig_image({
+        id: attributes['leave-image'].id,
+      }) | raw }}
+		</div>
+	</div>
+</div>

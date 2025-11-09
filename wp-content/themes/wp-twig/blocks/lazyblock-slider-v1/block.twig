@@ -1,0 +1,59 @@
+<!-- Slider main container for desktop view -->
+<div class="container-fluid p-0 d-none d-sm-block">
+  <div
+    class="swiper-container" data-auto-slide="{{attributes['auto-slide'] ? 1 : 0}}" data-slide-change-interval="{{attributes['slider-change-interval']}}">
+    <!-- Additional required wrapper for desktop -->
+      <div
+        class="swiper-wrapper">
+        <!-- Slides -->
+          {% for row in attributes['slider'] %}
+              {% if loop.index == 1 %}
+                  <div class="swiper-slide special-slide">
+                    <a href="{{row['link']}}">
+                      <img src="{{row['image']['url']}}" width="{{row['image']['sizes']['full']['width'] | default(1920)}}" height="{{row['image']['sizes']['full']['height'] | default(813)}}" alt="{{row['image']['alt']}}">
+                    </a>
+                  </div>
+              {% else %}
+                  <div class="swiper-slide">
+                    <a href="{{row['link']}}">
+                      <img src="{{row['image']['url']}}" width="{{row['image']['sizes']['full']['width'] | default(1920)}}" height="{{row['image']['sizes']['full']['height'] | default(813)}}" alt="{{row['image']['alt']}}" loading="lazy">
+                    </a>
+                  </div>
+              {% endif %}
+          {% endfor %}
+      </div>
+    <!-- Add Pagination -->
+    <div class="swiper-pagination swiper-pagination-custom"></div>
+  </div>
+  
+</div>
+
+<!-- Slider main container for mobile view -->
+<div class="container-fluid p-0 d-sm-none">
+  <div
+    class="swiper-container" data-auto-slide="{{attributes['auto-slide'] ? 1 : 0}}" data-slide-change-interval="{{attributes['slider-change-interval']}}">
+    <!-- Additional required wrapper for desktop -->
+      <div
+        class="swiper-wrapper">
+        <!-- Slides -->
+          {% for row in attributes['slider'] %}
+              {% if loop.index == 1 %}
+                  <div class="swiper-slide special-slide">
+                    <a href="{{row['link']}}">
+                      <img src="{{row['mobile-image']['url']}}" width="{{row['mobile-image']['sizes']['full']['width'] | default(1920)}}" height="{{row['mobile-image']['sizes']['full']['height'] | default(813)}}" alt="{{row['mobile-image']['alt']}}">
+                    </a>
+                  </div>
+              {% else %}
+                  <div class="swiper-slide">
+                    <a href="{{row['link']}}">
+                      <img src="{{row['mobile-image']['url']}}" width="{{row['mobile-image']['sizes']['full']['width'] | default(1920)}}" height="{{row['mobile-image']['sizes']['full']['height'] | default(813)}}" alt="{{row['mobile-image']['alt']}}" loading="lazy">
+                    </a>
+                  </div>
+              {% endif %}
+          {% endfor %}
+      </div>
+    <!-- Add Pagination -->
+    <div class="swiper-pagination swiper-pagination-custom"></div>
+  </div>
+  
+</div>

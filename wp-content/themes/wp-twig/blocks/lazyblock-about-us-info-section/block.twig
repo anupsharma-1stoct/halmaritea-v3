@@ -1,0 +1,16 @@
+<div class="container info-about">
+	<div class="row">
+		<div class="col-12">
+			<div class="d-sm-flex justify-content-between align-items-center top">
+				<h4 data-aos="fade-right" data-aos-duration="500" data-aos-delay="100">{{attributes.title}}</h4>
+				<h6 data-aos="fade-left" data-aos-duration="500" data-aos-delay="100">{{attributes['info-text']}}</h6>
+			</div>
+			<div class="image-box" data-aos="zoom-in" data-aos-duration="500" data-aos-delay="100">
+        {{ wp_twig_image({
+          id: attributes.image.id,
+        }) | raw }}
+			</div>
+			<p  data-aos="fade-up" data-aos-duration="500" data-aos-delay="100">{{attributes.description}}</p>
+		</div>
+	</div>
+</div>

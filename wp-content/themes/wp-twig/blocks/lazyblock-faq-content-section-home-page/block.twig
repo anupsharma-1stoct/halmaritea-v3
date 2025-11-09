@@ -1,0 +1,34 @@
+<div class="container">
+	<div class="row">
+		<div class="col-12 col-md-6" data-aos="zoom-in-right" data-aos-duration="800" data-aos-delay="100">
+			<h2>{{attributes['title']}}</h2>
+			<p>{{attributes['descriptions']}}</p>
+
+			<div class="accordion" id="accordionOne">
+				{% for inner in attributes['info-data'] %}
+				<div class="accordion-item">
+					<div class="accordion-header" id="headingOne{{ loop.index }}" data-toggle="collapseOne"
+						data-target="#collapseOne{{ loop.index }}">
+						<h5>{{ inner['title'] }}</h5>
+						<span class="accordion-icon">
+							<img src="{{ theme_link }}/static/images/plus.svg" width="16" height="8" class="plus-icon" alt="Plus Icon">
+							<img src="{{ theme_link }}/static/images/minus.svg" width="8" height="16" class="minus-icon" alt="Minus Icon"
+								style="display: none;">
+						</span>
+					</div>
+					<div id="collapseOne{{ loop.index }}" class="accordion-content">
+						<p>{{ inner['descriptions'] }}</p>
+					</div>
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+
+		<div class="col-12 col-md-6 d-none d-md-block" data-aos="zoom-in-left" data-aos-duration="800" data-aos-delay="200" >
+      {{ wp_twig_image({
+        id: attributes.image.id,
+      }) | raw }}
+		</div>
+
+	</div>
+</div>

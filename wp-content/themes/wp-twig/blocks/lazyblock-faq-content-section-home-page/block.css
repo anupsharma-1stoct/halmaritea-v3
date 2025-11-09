@@ -1,0 +1,127 @@
+/* Custom button style goes here  */
+.wp-block-lazyblock-faq-content-section-home-page {
+  padding: 150px 0;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page h2 {
+  color: #1D2329;
+  font-size: 47px;
+  letter-spacing: -0.2px;
+  font-family: "Marcellus", serif;
+  font-weight: 400;
+  margin-bottom: 45px;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page p {
+  color: #5A5F64;
+  font-family: "Urbanist", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion {
+  width: 90%;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-item {
+  background-color: #F5F6F7;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 0;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 22px;
+  line-height: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-header:hover {
+  background-color: #e7f2fd;
+  transition: background-color 0.3s ease;
+}
+.wp-block-lazyblock-faq-content-section-home-page .accordion-header.active{
+  background-color: transparent;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-header h5 {
+  line-height: 30px;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-header h5,
+.wp-block-lazyblock-faq-content-section-home-page .accordion-content p {
+  margin: 0;
+  font-family: "Urbanist", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1D2329;
+  transition: color 0.3s ease;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-header.active h5, 
+.wp-block-lazyblock-faq-content-section-home-page .accordion-header:hover h5 {
+  color: #3AAC4C;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-content p {
+  font-weight: 500;
+  color: #5A5F64;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-icon img {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-content {
+  display: none;
+  padding: 9px 20px 15px;
+  background-color: #F5F6F7;
+}
+
+.wp-block-lazyblock-faq-content-section-home-page .accordion-icon {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 1200px) {
+  .wp-block-lazyblock-faq-content-section-home-page {
+    padding: 60px 0;
+  }
+
+  .wp-block-lazyblock-faq-content-section-home-page .accordion {
+    width: 100%;
+  }
+
+  .wp-block-lazyblock-faq-content-section-home-page h2 {
+    font-size: 23px;
+    margin-bottom: 30px;
+  }
+  .wp-block-lazyblock-faq-content-section-home-page p {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wp-block-lazyblock-faq-content-section-home-page {
+    padding: 40px 0;
+  }
+
+  .wp-block-lazyblock-faq-content-section-home-page h2 {
+    text-align: center;
+  }
+
+  .wp-block-lazyblock-faq-content-section-home-page p {
+    text-align: center;
+  }
+  .wp-block-lazyblock-faq-content-section-home-page .accordion-content p {
+    text-align: left;
+  }
+}

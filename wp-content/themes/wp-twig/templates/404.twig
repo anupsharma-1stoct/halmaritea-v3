@@ -1,0 +1,9 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<div class="text-center py-4 py-md-5">
+  <img src="{{ theme_link }}/static/images/noPage.png" alt="down-arrow">
+  <p class="mt-4 page-not-show">Sorry, we couldn't find what you're looking for.</p>
+  <p class="page-not-show">Get back or visit our <a class="back-to-home" href="{{site.link}}">Home page</a></p>
+</div>
+{% endblock %}

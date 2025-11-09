@@ -1,0 +1,90 @@
+<div class="container-fluid text-center">
+<div data-aos="fade-down" data-aos-duration="500" data-aos-easing="linear" data-aos-offset="200">
+	<h2>{{attributes['title']}}</h2>
+	<p>{{attributes['sub-title']}}</p>
+</div>
+
+	<div
+		class="swiper-container d-none d-md-flex">
+		<!-- Additional required wrapper -->
+		<div
+			class="swiper-wrapper">
+			<!-- Slides -->
+			{% for product in products %}
+				<div class="swiper-slide" data-aos="zoom-in" data-aos-duration="500" data-aos-easing="linear" data-aos-offset="100" data-aos-delay="{{ loop.index0 * 100 }}">
+      <script>
+        {# console.log({{ product | json_encode }}); #}
+      </script>
+					<div class="image-box">
+          <a href="{{ product.product_url }}" class="title">
+						{{ wp_twig_image({
+                      id: product.image_Id,
+                  }) | raw }}
+            </a>
+            
+          
+						<div class="price-box">
+							<p>100 Cups
+								<br/>
+								<span data-inr="{{product.rate_per_hundredCups_INR}}" data-usd="{{product.rate_per_hundredCups_USD}}" data-price="multiple-currency">{{current_currency}}{{product.rate_per_hundredCups}}</span></p>
+						</div>
+					</div>
+
+					<p>{{ product.prod_tagline }}</p>
+					<a href="{{ product.product_url }}" class="title">{{product.name}}</a>
+					<span class="tag">Price Per Cup:
+            <span data-inr="{{product.rate_per_cup_INR}}" data-usd="{{product.rate_per_cup_USD}}" data-price="multiple-currency">{{current_currency}}{{product.rate_per_cup}}</span>
+          </span>
+
+				</div>
+
+			{% endfor %}
+		</div>
+		<!-- If we need pagination -->
+		<div class="swiper-pagination"></div>
+	</div>
+  <div class="mt-5 d-none d-md-block" data-aos="zoom-in" data-aos-duration="500" data-aos-easing="linear" data-aos-offset="100">
+    <a href="{{site.link}}/teas/" class="btn_link btn_link_web">View all</a>
+  </div>
+
+	{# mobile section #}
+
+	<div class="d-md-none swiper-slide mobile-nav">
+		<div class="row">
+			{% for product in products|slice(0, 4) %}
+				<div class="col-6 mb-2">
+					<div class="image-box">
+          <a href="{{product.product_url}}" class="title">
+						{{ wp_twig_image({
+                  id: product.image_Id,
+                }) | raw }}
+            </a>
+						<div class="price-box">
+							<p>100 Cups
+								<br/>
+                <span data-inr="{{product.rate_per_hundredCups_INR}}" data-usd="{{product.rate_per_hundredCups_USD}}" data-price="multiple-currency">
+								{{current_currency}}{{ product.rate_per_hundredCups }}
+                </span>
+							</p>
+						</div>
+					</div>
+					<p>{{ product.prod_tagline }}</p>
+					<a href="{{product.product_url}}" class="title">{{ product.name }}</a>
+					<span>
+          Price Per Cup:
+            <span data-inr="{{product.rate_per_cup_INR}}" data-usd="{{product.rate_per_cup_USD}}" data-price="multiple-currency">
+						{{current_currency}}{{ product.rate_per_cup }}
+            </span>
+          </span>
+				</div>
+			{% endfor %}
+
+
+		</div>
+		<div class="mt-4" data-aos="zoom-in" data-aos-duration="500" data-aos-easing="linear" data-aos-offset="100">
+			<a href="{{site.link}}/teas/" class="btn_link">View all</a>
+		</div>
+	</div>
+
+
+</div>

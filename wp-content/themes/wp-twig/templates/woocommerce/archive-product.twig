@@ -1,0 +1,160 @@
+{% extends 'base.twig' %}
+
+{% block content %}
+	<nav aria-label="breadcrumb">
+		<div class="breadcrumb-wrapper">
+			<div class="container">
+				<ul class="breadcrumb woocommerce-breadcrumb">
+						<li class="breadcrumb-item">
+							<a href="{{site.link}}">Home</a>
+						</li>
+						<li class="breadcrumb-item">tea</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<div class="product-wrap">
+		<div>{% do action('woocommerce_before_main_content') %}</div>
+		<h2 class="text-center title" data-aos="fade-up" data-aos-duration="500" data-aos-delay="100">The Finest Collection of Garden-Fresh Summer Second Flush Tea {{ 'now' | date('Y') }} Is Available Now!</h2>
+
+
+		<div class="before-shop-loop">
+			<div class="container">
+				<div class="d-md-flex justify-content-between align-items-center">
+					<div class="d-flex align-items-center justify-content-center gap-1 gap-sm-2 gap-md-3 mb-3 mb-md-0">{% do action('woocommerce_before_shop_loop') %}</div>
+
+					<div class="d-flex align-items-center justify-content-center">
+						<span class="filter-text">Filtered by</span>
+						<a href="{{site.link}}/teas" class="filter-btn inactive-btn">All</a>
+						<a href="{{site.link}}/product-category/loose-tea/" class="filter-btn inactive-btn">Loose Tea</a>
+						<a href="{{site.link}}/product-category/tea-bag/" class="filter-btn inactive-btn">Tea Bag</a>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<div class="item-box">
+		<div
+			class="container">
+			{# for product item start #}
+			<div class="row">
+				{% for post in products %}
+					<div class="col-6 col-md-4 col-xl-3">
+						{% include ["woocommerce/tease-product.twig"] %}
+					</div>
+				{% endfor %}
+
+				<div class="text-center">
+					{% do action('woocommerce_after_shop_loop') %}
+					{% do action('woocommerce_after_main_content') %}
+
+				</div>
+				{# for product item end #}
+
+
+				<div class="middle_wrap">
+					<div class="upper-section" data-aos="zoom-in-down" data-aos-duration="500" data-aos-delay="100">
+						<div class="overlap">
+							{{banner_1}}
+						</div>
+					</div>
+
+					<div class="row lower-section">
+						<div class="col-12 col-md-6">
+							<div class="banner-img" data-aos="zoom-in-right" data-aos-duration="500" data-aos-delay="200">
+								{{banner_2}}
+							</div>
+						</div>
+						<div class="col-12 col-md-6">
+							<div class="text-content" data-aos="zoom-in-left" data-aos-duration="500" data-aos-delay="200">
+								{{banner_3}}
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+
+
+		<div class="product-slider wp-block-lazyblock-get-latest-testimonials wp-block-lazyblock-get-latest-testimonials-tea">
+			<div class="box">
+				<div class="container">
+					<div class="d-sm-flex align-items-end justify-content-between">
+						<div class="text-center text-sm-left d-lg-flex align-items-end"  data-aos="fade-down" data-aos-duration="500" data-aos-delay="100">
+							<h2>Our happy Tea lovers.</h2>
+							<p>What people say, about Halmari</p>
+						</div>
+
+						<div class="btn-box">
+							<div class="swiper-button-prev">
+								<svg width="9" height="16" viewbox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M7.99994 15L0.999938 8L7.99994 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+							</div>
+							<div class="swiper-button-next">
+								<svg width="9" height="16" viewbox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M1.00018 1.00002L8.00018 8.00001L1.00019 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+				<!-- Slider main container -->
+				<div class="testimonial-box product-slider">
+					<div
+						class="swiper-container ">
+						<!-- Additional required wrapper -->
+						<div
+							class="swiper-wrapper">
+							<!-- Slides -->
+							{% for item in testimonial %}
+								<a href="{{site.link}}/testimonials/" class="swiper-slide">
+									<div class="swiper-item" data-aos="fade-up" data-aos-offset="100" data-aos-delay="{{ loop.index0 * 100 }}">
+										{{item.content}}
+
+										<div class="testimonial-footer d-flex justify-content-start align-items-center">
+                      <div class="image">
+                        {{ wp_twig_image({
+                          id: item.thumbnail.id,
+                        }) | raw }}
+                      </div>
+											<div class="text-wrap">
+												<h5>{{item.title}}</h5>
+												<p>{{ item.custom.designation }}</p>
+											</div>
+										</div>
+									</div>
+								</a>
+							{% endfor %}
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="info_section">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-md-3">
+						<div class="logo_box" data-aos="zoom-in" data-aos-duration="500" data-aos-delay="100">
+							<img src="{{ theme_link }}/static/images/logo.png" alt="img" class="'d-block lazy m-auto">
+						</div>
+					</div>
+					<div class="col-md-9" data-aos="fade-left" data-aos-duration="500" data-aos-delay="100">
+						{{company_information}}
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+{% endblock  %}
